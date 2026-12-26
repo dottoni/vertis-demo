@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertis · demonstração</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --ink:#16202e; --ink2:#4a5667; --ink3:#8a94a3; --line:#dde3ec; --bg:#f0f3f8; --card:#fff;
+  --navy:#17253b; --gold:#c8963e; --gold-soft:#f5ead6;
+  --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#b7791f; --warn-soft:#fbefd5; --bad:#c2412d; --bad-soft:#fae3de;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:15px;margin:0 0 12px}
+.sub{color:var(--ink2);margin:0 0 20px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#dfe5ee;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;font-weight:700;font-size:19px;color:#fff;letter-spacing:-.01em}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--gold);display:grid;place-items:center;font-style:normal;color:var(--navy);font-size:16px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-align:left;color:#b9c3d2;white-space:nowrap}
+nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+nav button.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+nav svg{width:18px;height:18px;flex:none}
+.who{margin-top:auto;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#9aa6b8}
+.who{display:flex;align-items:center;gap:10px}.who b{display:block;color:#fff;font-weight:600}
+.logo{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none;display:block}
+main{padding:0 32px 48px;min-width:0}
+.demo{margin:0 -32px 26px;padding:8px 32px;background:var(--gold-soft);color:#6d4f17;font-size:13px;border-bottom:1px solid #ead9b6}
+.grid{display:grid;gap:14px}.grid>*{min-width:0}
+.list>div>div:first-child{min-width:0}
+.k4{grid-template-columns:repeat(4,1fr)} .k3{grid-template-columns:repeat(3,1fr)} .k2{grid-template-columns:1.4fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.kpi small{color:var(--ink2);display:block;margin-bottom:6px}
+.kpi b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:4px;font-size:13px;color:var(--ink3)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)} .warn{background:var(--warn-soft);color:var(--warn)} .bad{background:var(--bad-soft);color:var(--bad)} .mute{background:#e6eaf1;color:var(--ink2)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-align:left;color:var(--ink3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #e9edf3;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer} tbody tr.click:hover{background:#f5f7fb}
+.scroll{overflow-x:auto}
+.bar{height:7px;border-radius:9px;background:#e3e8f0;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.btn{padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;font-size:14px}
+.btn.s{padding:6px 11px;font-size:13px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.s:hover{border-color:var(--ink3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chips button{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=search]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;width:260px;max-width:100%;background:#fff}
+.list>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e9edf3;align-items:center}
+.list>div:last-child{border:0}
+.list small{color:var(--ink3);display:block}
+.step{display:flex;gap:12px;padding:12px;border-radius:12px;cursor:pointer;border:1px solid transparent;align-items:flex-start}
+.step:hover{background:#f5f7fb}
+.step.on{background:var(--gold-soft);border-color:#ead9b6}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.step small{color:var(--ink2);display:block}
+.sw{margin-left:auto;width:36px;height:21px;border-radius:99px;background:var(--ok);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff}
+.phone{width:290px;max-width:100%;margin:0 auto;background:#111a27;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(22,32,46,.18)}
+.screen{background:#e7ecf2;border-radius:26px;overflow:hidden;min-height:500px;display:flex;flex-direction:column}
+.chat-h{background:#1d6b54;color:#fff;padding:12px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}.chat-h .logo{width:36px;height:36px}
+.chat-h small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.bubble{background:#fff;margin:14px 12px;padding:11px 12px;border-radius:4px 14px 14px 14px;font-size:13.5px;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
+.bubble em{display:block;text-align:right;font-style:normal;font-size:11px;color:var(--ink3);margin-top:6px}
+.cta{margin:-6px 12px 0;background:#fff;border-radius:12px;padding:10px;text-align:center;color:#1d6b54;font-weight:600;font-size:13.5px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.pf{background:#fff;flex:1;display:flex;flex-direction:column}
+.pf-h{background:var(--navy);color:#fff;padding:16px 14px;display:flex;align-items:center;gap:10px}
+.pf-h small{opacity:.75;display:block;font-size:12px}
+.pf-b{padding:14px;flex:1}
+.pf-c{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.pf-t{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pf-t button{padding:11px 0;font-size:12px;color:var(--ink3)}
+.pf-t button.on{color:var(--navy);font-weight:700}
+.pix{display:block;width:100%;margin-top:10px;padding:11px;border-radius:11px;background:var(--ok);color:#fff;font-weight:700}
+.qr{width:120px;height:120px;margin:10px auto;display:grid;grid-template-columns:repeat(12,1fr);gap:0;background:#fff;padding:6px;border:1px solid var(--line);border-radius:8px}
+.qr i{background:var(--ink)} .qr i.o{background:#fff}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.ph{aspect-ratio:3/4;border-radius:10px;position:relative;overflow:hidden}
+.ph b{position:absolute;left:8px;bottom:6px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ph .pick{position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dfe5ee;font-size:11px;font-weight:700;color:var(--ink2);margin-right:-6px;border:2px solid #fff}
+.av.x{background:var(--bad-soft);color:var(--bad)}
+.date{width:54px;text-align:center;border-radius:11px;background:var(--gold-soft);padding:7px 0;flex:none}
+.date b{display:block;font-size:19px;line-height:1}.date small{font-size:11px;color:#6d4f17;text-transform:uppercase}
+.drawer{position:fixed;inset:0;background:rgba(22,32,46,.4);display:none;justify-content:flex-end;z-index:5}
+.drawer.on{display:flex}
+.drawer>div{background:var(--bg);width:min(560px,100%);height:100%;overflow:auto;padding:24px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:9;font-size:14px;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:13px;color:var(--ink2)}
+.check{display:flex;gap:9px;align-items:flex-start;margin:7px 0}
+.check i{color:var(--ok);font-style:normal;font-weight:700}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:4;overflow-x:auto;gap:6px}
+  .brand{padding:0 6px 0 2px;font-size:0}.brand i{font-size:16px}
+  nav{flex-direction:row}.who{display:none}
+  nav button{padding:8px 11px;font-size:14px} nav svg{display:none}
+  main{padding:0 16px 40px}.demo{margin:0 -16px 20px;padding:8px 16px}
+  .k4,.k3{grid-template-columns:1fr 1fr}.k2{grid-template-columns:1fr}
+  h1{font-size:21px}.kpi b{font-size:21px}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i>V</i>Vertis</div>
+    <nav id="nav"></nav>
+    <div class="who"><img class="logo" src="logo-mello-art.png" alt="Logo da Mello Art"><div><b>Mello Art Produções e Eventos</b>Painel da gestão</div></div>
+  </aside>
+  <main>
+    <div class="demo">Demonstração com dados fictícios. Nomes, valores e escolas são inventados para mostrar como o sistema funciona.</div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="drawer" id="drawer"><div id="drawerBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- dados fictícios (sempre os mesmos a cada abertura) ----------
+let seed = 31;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+const R$ = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+const R$c = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const pct = v => Math.round(v * 100) + '%';
+
+const ESCOLAS = ['Colégio Horizonte','Escola Jardim das Letras','Colégio Monte Sião','Instituto Aurora','Colégio São Lucas','Escola Pequeno Príncipe','Colégio Atlântico','Escola Vila Verde','Colégio Dom Pedro','Instituto Saber Viver','Colégio Nova Era','Escola Girassol','Colégio Santa Clara','Escola Caminho do Sol','Colégio Integração','Instituto Maria Luz','Colégio Vitória','Escola Arco-Íris','Colégio Farol','Escola Bem-Te-Vi','Colégio Ipê','Instituto Raízes','Colégio Alvorada','Escola Mundo Novo','Colégio Estrela Guia','Escola Canto do Saber','Colégio Paineiras','Instituto Novo Tempo','Colégio Serra Azul','Escola Primeiros Passos','Colégio Mar Aberto'];
+const NIVEIS = [['3º ano do Ensino Médio', 3200, 24], ['9º ano', 2100, 18], ['5º ano', 1450, 12], ['Infantil 5', 980, 10]];
+const NOMES = ['Ana','Lucas','Beatriz','Pedro','Júlia','Gabriel','Larissa','Mateus','Sofia','Rafael','Isabela','Davi','Letícia','Thiago','Manuela','Felipe','Clara','Enzo','Helena','Vitor','Alice','Caio','Lívia','João'];
+const SOBRE = ['Almeida','Barros','Cardoso','Dantas','Esteves','Freitas','Guimarães','Holanda','Lacerda','Moreira','Nogueira','Pacheco','Queiroz','Rezende','Sampaio','Teixeira','Uchoa','Vasconcelos'];
+const EQUIPE = ['Renan (foto)','Paula (foto)','Igor (vídeo)','Dani (vídeo)','Sérgio (apoio)','Bia (apoio)','Marcos (foto)','Lia (cerimonial)'];
+
+const turmas = ESCOLAS.map((escola, i) => {
+  const [nivel, pacote, parcelas] = NIVEIS[i % 4 === 3 ? int(0, 3) : i % 4];
+  const previstos = int(22, 96);
+  const aderidos = Math.round(previstos * (0.62 + rnd() * 0.36));
+  const formandos = Array.from({length: aderidos}, (_, j) => {
+    const nome = pick(NOMES) + ' ' + pick(SOBRE);
+    const r = rnd();
+    const status = r < 0.72 ? 'em dia' : r < 0.86 ? 'vence esta semana' : 'atrasado';
+    const pagas = int(2, parcelas - 2);
+    return {nome, resp: pick(NOMES) + ' ' + nome.split(' ')[1], parcela: pagas + 1, parcelas, valor: Math.round(pacote / parcelas),
+      status, dias: status === 'atrasado' ? int(2, 41) : 0, msg: status === 'em dia' ? 'lida' : pick(['lida','entregue','entregue','enviada']),
+      fotos: rnd() < 0.44, turma: i};
+  });
+  return {id: i, escola, nivel, pacote, parcelas, previstos, aderidos, formandos};
+});
+const todos = turmas.flatMap(t => t.formandos);
+const atrasados = todos.filter(f => f.status === 'atrasado');
+const semana = todos.filter(f => f.status === 'vence esta semana');
+const recebidoMes = todos.filter(f => f.status === 'em dia').reduce((s, f) => s + f.valor, 0);
+const emAtraso = atrasados.reduce((s, f) => s + f.valor, 0);
+const contratado = turmas.reduce((s, t) => s + t.aderidos * t.pacote, 0);
+
+const TIPOS = ['Baile','Colação','Missa','Ensaio fotográfico','Reunião com a comissão'];
+const eventos = Array.from({length: 9}, (_, i) => {
+  const t = turmas[int(0, 30)], tipo = TIPOS[i % 5], precisa = tipo === 'Reunião com a comissão' ? 1 : int(3, 6);
+  const tem = rnd() < 0.7 ? precisa : precisa - 1;
+  return {dia: 28 + i * 4, tipo, turma: t, local: pick(['Espaço Vila Real','Buffet Imperial','Auditório da escola','Igreja Matriz','Estúdio']), precisa, tem,
+    equipe: Array.from({length: tem}, () => pick(EQUIPE))};
+}).map(e => ({...e, data: new Date(2026, 11, e.dia)}));
+
+// ---------- régua de mensagens ----------
+const REGUA = [
+  ['Boas-vindas na adesão', 'Assim que o responsável assina', 'Olá, {resp}! A adesão de {nome} na formatura do {escola} foi confirmada.\n\nPelo link abaixo você acompanha parcelas, datas dos eventos e fotos.', 'Abrir o app do formando'],
+  ['3 dias antes do vencimento', 'Lembrete simples, sem cobrança', 'Olá, {resp}. A parcela {p} de {nome} ({escola}) vence em 3 dias: {valor}.\n\nSe já pagou, pode desconsiderar.', 'Ver parcela'],
+  ['No dia do vencimento', 'Com o PIX copia e cola', 'Olá, {resp}. Hoje vence a parcela {p} de {nome}: {valor}.\n\nToque abaixo para pagar por PIX, boleto ou cartão.', 'Pagar agora'],
+  ['3 dias depois', 'Só para quem não pagou', 'Olá, {resp}. Não identificamos o pagamento da parcela {p} de {nome} ({valor}).\n\nPrecisa de uma nova data? É só responder aqui.', 'Pagar agora'],
+  ['10 dias depois', 'Abre conversa com a equipe', 'Olá, {resp}. A parcela {p} de {nome} segue em aberto.\n\nQueremos ajudar a resolver. Responda esta mensagem para falar com a nossa equipe.', 'Falar com a equipe'],
+  ['Aviso de evento', '7 dias e 1 dia antes', 'Olá, {resp}! O baile do {escola} é neste sábado, às 20h, no Espaço Vila Real.\n\nOs convites de {nome} já estão no app.', 'Ver convites'],
+  ['Fotos liberadas', 'Quando o álbum da turma entra no ar', 'Olá, {resp}! As fotos da formatura de {nome} já estão disponíveis.\n\nEscolha as preferidas e monte o álbum pelo app.', 'Ver as fotos'],
+];
+
+// ---------- navegação ----------
+const ICON = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const VIEWS = [
+  ['geral', 'Visão geral', '<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/>'],
+  ['turmas', 'Turmas', '<path d="M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/>'],
+  ['cobranca', 'Cobrança', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
+  ['mensagens', 'Mensagens', '<path d="M4 5h16v11H9l-5 4z"/>'],
+  ['eventos', 'Eventos', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],
+  ['fotos', 'Fotos', '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'],
+  ['app', 'App do formando', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'],
+];
+const $ = s => document.querySelector(s);
+const tagOf = s => `<span class="tag ${s === 'em dia' ? 'ok' : s === 'atrasado' ? 'bad' : 'warn'}">${s}</span>`;
+const tick = m => m === 'lida' ? '<span style="color:#2f80c9">✓✓</span> lida' : m === 'entregue' ? '✓✓ entregue' : '✓ enviada';
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
+function go(v) { location.hash = v; }
+function render() {
+  const v = (location.hash.slice(1) || 'geral').split('/')[0];
+  $('#nav').innerHTML = VIEWS.map(([id, n, d]) => `<button class="${id === v ? 'on' : ''}" onclick="go('${id}')">${ICON(d)}${n}</button>`).join('');
+  (PAGES[v] || PAGES.geral)();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', render);
+
+// ---------- telas ----------
+const PAGES = {
+  geral() {
+    const piores = [...turmas].map(t => ({t, n: t.formandos.filter(f => f.status === 'atrasado').length})).sort((a, b) => b.n / b.t.aderidos - a.n / a.t.aderidos).slice(0, 5);
+    $('#view').innerHTML = `
+    <h1>Visão geral</h1><p class="sub">Sábado, 26 de dezembro de 2026</p>
+    <div class="grid k4">
+      <div class="card kpi"><small>Turmas ativas</small><b>${turmas.length}</b><span>em ${turmas.length} escolas</span></div>
+      <div class="card kpi"><small>Formandos com adesão</small><b>${todos.length.toLocaleString('pt-BR')}</b><span>${R$(contratado)} contratados</span></div>
+      <div class="card kpi"><small>Recebido em dezembro</small><b>${R$(recebidoMes)}</b><span>${pct(1 - atrasados.length / todos.length)} das parcelas em dia</span></div>
+      <div class="card kpi"><small>Em atraso</small><b style="color:var(--bad)">${R$(emAtraso)}</b><span>${atrasados.length} formandos</span></div>
+    </div>
+    <div class="grid k2" style="margin-top:14px">
+      <div class="card"><div class="row sp"><h2>Turmas que pedem atenção</h2><button class="btn s" onclick="go('cobranca')">Ver cobrança</button></div>
+        <div class="list">${piores.map(({t, n}) => `<div><div><b>${t.escola}</b><small>${t.nivel} · ${t.aderidos} formandos</small></div><span class="tag bad">${n} em atraso</span></div>`).join('')}</div></div>
+      <div class="card"><div class="row sp"><h2>Mensagens em dezembro</h2><button class="btn s" onclick="go('mensagens')">Abrir</button></div>
+        <div class="list">
+          <div><div>Enviadas</div><b>${(todos.length * 3 + 212).toLocaleString('pt-BR')}</b></div>
+          <div><div>Entregues</div><b>98%</b></div>
+          <div><div>Lidas</div><b>81%</b></div>
+          <div><div>Pagaram em até 2 dias depois do lembrete</div><b>37%</b></div>
+        </div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="row sp"><h2>Próximos eventos</h2><button class="btn s" onclick="go('eventos')">Ver agenda</button></div>
+      <div class="list">${eventos.slice(0, 4).map(evLine).join('')}</div></div>`;
+  },
+
+  turmas() {
+    $('#view').innerHTML = `
+    <div class="row sp"><div><h1>Turmas</h1><p class="sub">Contrato da turma, adesão de cada formando e quanto já entrou.</p></div>
+      <input type="search" placeholder="Buscar escola" oninput="fillTurmas(this.value)"></div>
+    <div class="card scroll"><table><thead><tr><th>Escola</th><th class="hide-m">Turma</th><th>Adesão</th><th class="n hide-m">Pacote</th><th class="n">Contratado</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+    fillTurmas('');
+  },
+
+  cobranca() {
+    $('#view').innerHTML = `
+    <div class="row sp"><div><h1>Cobrança</h1><p class="sub">Quem está em dia, quem vence esta semana e quem atrasou, por formando.</p></div>
+      <button class="btn" onclick="toast('Lembrete enviado a ${atrasados.length} responsáveis (demonstração)')">Lembrar todos os atrasados</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="card scroll"><table><thead><tr><th>Formando</th><th class="hide-m">Responsável</th><th class="hide-m">Escola</th><th>Parcela</th><th class="n">Valor</th><th>Situação</th><th class="hide-m">Última mensagem</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="note" id="more"></p>`;
+    fillCob('atrasado');
+  },
+
+  mensagens() {
+    $('#view').innerHTML = `
+    <h1>Mensagens</h1><p class="sub">Os avisos saem sozinhos, na hora certa, pelo WhatsApp oficial da sua empresa.</p>
+    <div class="grid k3" style="margin-bottom:14px">
+      <div class="card"><div class="check"><i>✓</i><div><b>Número oficial da empresa</b><div class="note">Conectado direto à Meta, com o nome e o selo da empresa.</div></div></div></div>
+      <div class="card"><div class="check"><i>✓</i><div><b>Modelos aprovados</b><div class="note">Cada tipo de mensagem é aprovado pela Meta antes de ser usado.</div></div></div></div>
+      <div class="card"><div class="check"><i>✓</i><div><b>Só recebe quem aceitou</b><div class="note">O responsável autoriza na adesão e pode sair quando quiser.</div></div></div></div>
+    </div>
+    <div class="grid k2">
+      <div class="card"><h2>Régua automática</h2><div id="regua"></div></div>
+      <div><div class="phone"><div class="screen" id="chat"></div></div></div>
+    </div>
+    <div class="card scroll" style="margin-top:14px"><h2>Últimos envios</h2><table><thead><tr><th>Para</th><th class="hide-m">Formando</th><th>Mensagem</th><th>Situação</th></tr></thead><tbody>
+      ${todos.filter((_, i) => i % 97 === 0).slice(0, 8).map((f, i) => `<tr><td>${f.resp}</td><td class="hide-m">${f.nome}</td><td>${REGUA[(i * 3) % 7][0]}</td><td>${tick(f.msg)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+    selRegua(2);
+  },
+
+  eventos() {
+    $('#view').innerHTML = `
+    <h1>Eventos</h1><p class="sub">Agenda das turmas e a equipe escalada para cada dia.</p>
+    <div class="card"><div class="list">${eventos.map(evLine).join('')}</div></div>`;
+  },
+
+  fotos() {
+    const t = turmas[0], esc = t.formandos.filter(f => f.fotos).length;
+    const cores = ['#3d5a80','#98c1d9','#b08968','#7f5539','#52796f','#84a98c','#6d597a','#b56576','#355070','#e09f3e'];
+    $('#view').innerHTML = `
+    <h1>Fotos</h1><p class="sub">O formando vê as fotos da turma, escolhe as preferidas e fecha o álbum pelo celular.</p>
+    <div class="grid k3" style="margin-bottom:14px">
+      <div class="card kpi"><small>${t.escola}</small><b>${esc} de ${t.aderidos}</b><span>formandos já escolheram</span></div>
+      <div class="card kpi"><small>Álbuns fechados</small><b>${Math.round(esc * .7)}</b><span>${R$(Math.round(esc * .7) * 690)} em vendas de foto</span></div>
+      <div class="card kpi"><small>Ainda não abriram</small><b>${t.aderidos - esc}</b><span><button class="btn s" onclick="toast('Aviso de fotos enviado (demonstração)')">Avisar pelo WhatsApp</button></span></div>
+    </div>
+    <div class="card"><div class="row sp"><h2>Galeria da turma · baile</h2><span class="note">240 fotos · marcadas: escolhidas por algum formando</span></div>
+      <div class="photos">${Array.from({length: 18}, (_, i) => `<div class="ph" style="background:linear-gradient(${150 + i * 23}deg,${cores[i % 10]},${cores[(i + 3) % 10]})">${i % 3 === 0 ? '<span class="pick">✓</span>' : ''}<b>Foto ${String(i + 1).padStart(3, '0')}</b></div>`).join('')}</div></div>`;
+  },
+
+  app() {
+    $('#view').innerHTML = `
+    <h1>App do formando</h1><p class="sub">O que o responsável e o formando veem no celular. Abre por um link, sem instalar nada.</p>
+    <div class="grid k2" style="align-items:start">
+      <div><div class="phone"><div class="screen"><div class="pf"><div class="pf-h"><img class="logo" src="logo-mello-art.png" alt="Logo da Mello Art"><div><small>Colégio Horizonte · 3º ano do Ensino Médio</small><b>Olá, Beatriz</b></div></div><div class="pf-b" id="pfb"></div><div class="pf-t" id="pft"></div></div></div></div></div>
+      <div class="card"><h2>O que ele resolve sozinho</h2>
+        ${['Assina a adesão e escolhe o pacote e o parcelamento','Vê as parcelas e paga por PIX, boleto ou cartão','Recebe o comprovante e o aviso de vencimento no WhatsApp','Acompanha as datas de ensaio, colação, missa e baile','Guarda os convites com QR Code para a entrada','Escolhe as fotos e fecha o álbum'].map(t => `<div class="check"><i>✓</i><div>${t}</div></div>`).join('')}
+        <p class="note" style="margin-top:14px">Cada pagamento cai na conta da sua empresa e dá baixa sozinho no painel.</p></div>
+    </div>`;
+    pfTab(0);
+  },
+};
+
+function evLine(e) {
+  const falta = e.precisa - e.tem;
+  return `<div><div class="row" style="flex-wrap:nowrap"><div class="date"><b>${e.data.getDate()}</b><small>${e.data.toLocaleString('pt-BR', {month: 'short'}).replace('.', '')}</small></div>
+    <div><b>${e.tipo} · ${e.turma.escola}</b><small>${e.local} · ${e.turma.aderidos} formandos</small>
+    <div style="margin-top:6px">${e.equipe.map(p => `<span class="av" title="${p}">${p[0]}</span>`).join('')}${falta ? '<span class="av x">?</span>' : ''}</div></div></div>
+    <span class="tag ${falta ? 'bad' : 'ok'}">${falta ? 'falta ' + falta + ' na equipe' : 'equipe completa'}</span></div>`;
+}
+
+function fillTurmas(q) {
+  q = q.toLowerCase();
+  $('#tb').innerHTML = turmas.filter(t => t.escola.toLowerCase().includes(q)).map(t => {
+    const a = t.formandos.filter(f => f.status === 'atrasado').length;
+    return `<tr class="click" onclick="openTurma(${t.id})"><td><b>${t.escola}</b></td><td class="hide-m">${t.nivel}</td>
+      <td><div class="row" style="flex-wrap:nowrap"><div class="bar"><i style="width:${t.aderidos / t.previstos * 100}%"></i></div><span class="note">${t.aderidos}/${t.previstos}</span></div></td>
+      <td class="n hide-m">${R$(t.pacote)}</td><td class="n">${R$(t.aderidos * t.pacote)}</td>
+      <td>${a ? `<span class="tag ${a > 5 ? 'bad' : 'warn'}">${a} em atraso</span>` : '<span class="tag ok">tudo em dia</span>'}</td></tr>`;
+  }).join('') || '<tr><td colspan="6" class="note">Nenhuma escola com esse nome.</td></tr>';
+}
+
+function openTurma(id) {
+  const t = turmas[id];
+  $('#drawerBody').innerHTML = `
+    <div class="row sp"><div><h1>${t.escola}</h1><p class="sub">${t.nivel} · pacote de ${R$(t.pacote)} em ${t.parcelas} parcelas</p></div><button class="btn s" onclick="closeDrawer()">Fechar</button></div>
+    <div class="grid k3" style="margin-bottom:14px">
+      <div class="card kpi"><small>Adesão</small><b>${t.aderidos}/${t.previstos}</b></div>
+      <div class="card kpi"><small>Contratado</small><b>${R$(t.aderidos * t.pacote)}</b></div>
+      <div class="card kpi"><small>Em atraso</small><b>${t.formandos.filter(f => f.status === 'atrasado').length}</b></div>
+    </div>
+    <div class="card"><h2>Formandos</h2><div class="list">${t.formandos.map(f => `<div><div><b>${f.nome}</b><small>Parcela ${f.parcela} de ${f.parcelas} · ${R$c(f.valor)}</small></div>${tagOf(f.status)}</div>`).join('')}</div></div>`;
+  $('#drawer').classList.add('on');
+}
+function closeDrawer() { $('#drawer').classList.remove('on'); }
+$('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeDrawer(); });
+
+function fillCob(filtro) {
+  const F = [['atrasado', 'Atrasados', atrasados], ['vence esta semana', 'Vencem esta semana', semana], ['todos', 'Todos', todos]];
+  $('#chips').innerHTML = F.map(([k, n, l]) => `<button class="${k === filtro ? 'on' : ''}" onclick="fillCob('${k}')">${n} · ${l.length.toLocaleString('pt-BR')}</button>`).join('');
+  const lista = F.find(f => f[0] === filtro)[2], mostra = lista.slice(0, 40);
+  $('#tb').innerHTML = mostra.map(f => `<tr><td><b>${f.nome}</b></td><td class="hide-m">${f.resp}</td><td class="hide-m">${turmas[f.turma].escola}</td>
+    <td>${f.parcela}/${f.parcelas}</td><td class="n">${R$c(f.valor)}</td>
+    <td>${tagOf(f.status)}${f.dias ? ` <span class="note">${f.dias} dias</span>` : ''}</td><td class="hide-m note">${tick(f.msg)}</td>
+    <td class="n">${f.status === 'em dia' ? '' : `<button class="btn s" onclick="toast('Lembrete enviado para ${f.resp} (demonstração)')">Lembrar</button>`}</td></tr>`).join('');
+  $('#more').textContent = lista.length > 40 ? `Mostrando 40 de ${lista.length.toLocaleString('pt-BR')}.` : '';
+}
+
+function selRegua(i) {
+  $('#regua').innerHTML = REGUA.map(([t, q], j) => `<div class="step ${i === j ? 'on' : ''}" onclick="selRegua(${j})"><span class="dot">${j + 1}</span><div><b>${t}</b><small>${q}</small></div><span class="sw" title="Ligada"></span></div>`).join('');
+  const f = atrasados[3], t = turmas[f.turma];
+  const txt = REGUA[i][2].replace(/{resp}/g, f.resp.split(' ')[0]).replace(/{nome}/g, f.nome.split(' ')[0]).replace(/{escola}/g, t.escola).replace('{p}', f.parcela + '/' + f.parcelas).replace('{valor}', R$c(f.valor));
+  $('#chat').innerHTML = `<div class="chat-h"><img class="logo" src="logo-mello-art.png" alt="Logo da Mello Art"><div>Mello Art Produções e Eventos ✓<small>Conta comercial oficial</small></div></div><div class="bubble">${txt}<em>09:00 ✓✓</em></div><div class="cta">${REGUA[i][3]}</div>`;
+}
+
+function pfTab(i) {
+  const T = ['Início', 'Parcelas', 'Eventos', 'Fotos'];
+  $('#pft').innerHTML = T.map((n, j) => `<button class="${i === j ? 'on' : ''}" onclick="pfTab(${j})">${n}</button>`).join('');
+  seed = 77;
+  const B = [
+    `<div class="pf-c"><small class="note">Próxima parcela · 9 de 24</small><div style="font-size:24px;font-weight:700;margin:4px 0">R$ 133,33</div><small class="note">Vence em 05/01/2027</small><button class="pix" onclick="toast('Código PIX copiado (demonstração)')">Pagar com PIX</button><div style="text-align:center;margin-top:9px" class="note">Boleto ou cartão</div></div>
+     <div class="pf-c"><b>Baile de formatura</b><div class="note">Sábado, 16/01, 20h · Espaço Vila Real</div></div>
+     <div class="pf-c"><b>Fotos do ensaio no ar</b><div class="note">Escolha as suas até 20/01</div></div>`,
+    `<div class="list">${Array.from({length: 7}, (_, j) => `<div><div><b>Parcela ${j + 6} de 24</b><small>${['05/10','05/11','05/12','05/01','05/02','05/03','05/04'][j]} · R$ 133,33</small></div><span class="tag ${j < 3 ? 'ok' : 'mute'}">${j < 3 ? 'paga' : 'a vencer'}</span></div>`).join('')}</div>`,
+    `<div class="pf-c" style="text-align:center"><b>Baile · convite 1 de 4</b><div class="qr">${Array.from({length: 144}, () => `<i class="${rnd() < .48 ? 'o' : ''}"></i>`).join('')}</div><div class="note">Mostre na entrada</div></div>
+     <div class="list"><div><div><b>Missa</b><small>09/01 · Igreja Matriz</small></div></div><div><div><b>Colação</b><small>14/01 · Auditório da escola</small></div></div></div>`,
+    `<div class="photos" style="grid-template-columns:repeat(3,1fr);gap:6px">${Array.from({length: 9}, (_, j) => `<div class="ph" style="background:linear-gradient(${140 + j * 31}deg,#3d5a80,#b08968)">${j % 4 === 0 ? '<span class="pick">✓</span>' : ''}</div>`).join('')}</div>
+     <button class="pix" style="background:var(--navy)" onclick="toast('Álbum fechado (demonstração)')">Fechar álbum · 3 fotos</button>`,
+  ];
+  $('#pfb').innerHTML = B[i];
+}
+
+render();
+</script>
+</body>
+</html>
