@@ -179,6 +179,29 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 .check small{display:block;color:var(--ink3);font-size:12.5px}
 .check .dotw{width:18px;height:18px;border-radius:50%;border:2px solid #cfd3d9;flex:none;margin-top:2px}
 .check.off b{color:var(--ink3);font-weight:600}
+#perf{padding:0 4px 4px}
+#perf>div{display:flex;flex-wrap:wrap;gap:5px;padding:0 8px}
+#perf button{padding:6px 11px;border-radius:99px;font-size:12.5px;font-weight:600;color:#b4b8bf;background:var(--side2)}
+#perf button.on{background:var(--gold);color:var(--side);font-weight:800}
+.crm{display:grid;grid-template-columns:290px 1fr 290px;gap:16px;align-items:start}
+.crm>*{min-width:0}
+.cl{margin-top:10px}
+.cl>div{display:flex;gap:10px;padding:10px;border-radius:12px;cursor:pointer;align-items:flex-start}
+.cl>div:hover{background:#f7f8f9}.cl>div.on{background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold-line)}
+.cl>div>div{min-width:0;flex:1}.cl b{font-weight:700;display:block}
+.cl p{margin:1px 0 0;font-size:12.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl small{font-size:11.5px;color:var(--ink3)}
+.cl .un{background:var(--side);color:var(--gold);font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px;flex:none}
+#cvChat{scroll-margin-top:70px}
+.cv{background:#e9e3d8;border-radius:12px;display:flex;flex-direction:column;padding:2px 0 14px;min-height:320px;max-height:440px;overflow:auto}
+.cv .bubble{align-self:flex-start;max-width:80%;border-radius:4px 14px 14px 14px}.cv .reply{max-width:80%}
+.cv .reply em{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-style:normal;font-size:11px;color:var(--ink3);margin-top:3px}
+.cv .reply em svg{color:#2f80c9}
+.send{display:flex;gap:8px;margin-top:10px}
+.send input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.qk button{padding:6px 11px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff}
+.qk button:hover{border-color:var(--ink3)}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
 .trust>div{padding:16px 20px;border-left:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .trust>div:first-child{border:0}
@@ -239,13 +262,14 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 .check:last-of-type{border:0}
 .check svg{color:var(--ok);margin-top:2px}
 
-@media(max-width:1100px){.c21,.c32,.c3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr!important}.kpis>div:nth-child(odd){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:1100px){.crm{grid-template-columns:1fr}.c21,.c32,.c3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr!important}.kpis>div:nth-child(odd){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:900px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   aside{position:sticky;top:0;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:9px 12px;z-index:4}
   .brand{padding:0;font-size:18px}.who{display:none}
   .mbtn{display:flex;align-items:center;gap:8px;margin-left:auto;padding:8px 12px;border-radius:10px;background:var(--side2);color:#fff;font-weight:700;font-size:13.5px;box-shadow:inset 0 0 0 1px rgba(201,160,74,.35)}
   .mbtn span{font-weight:500;color:#b4b8bf;margin-right:4px}.mbtn svg{color:var(--gold)}
+  #perf{display:none;width:100%;padding-top:4px}aside.open #perf{display:block}
   nav{display:none;width:100%;padding:6px 0 4px}aside.open nav{display:flex}nav button{padding:12px}
   main{padding:0 16px 40px}.demo{margin:0 -16px;padding:8px 16px}
   .c2{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust>div{border-left:0;border-top:1px solid var(--line)}.trust>div:first-child{border:0}
@@ -261,11 +285,12 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
   <aside>
     <div class="brand"><i>V</i>Vertis</div>
     <button class="mbtn" id="mbtn" aria-expanded="false" onclick="menu()"><span id="mcur"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <div id="perf"></div>
     <nav id="nav"></nav>
-    <div class="who"><img class="logo" src="logo-mello-art.png" alt="Logo da Mello Art"><div><b>Mello Art Produções e Eventos</b>Painel da gestão</div></div>
+    <div class="who"><img class="logo" src="logo-mello-art.png" alt="Logo da Mello Art"><div><b>Mello Art Produções e Eventos</b><span id="whoP">Painel da gestão</span></div></div>
   </aside>
   <main>
-    <div class="demo">Demonstração com dados fictícios. Nomes, valores e escolas são inventados para mostrar como o sistema funciona.</div>
+    <div class="demo" id="demoTxt"></div>
     <div id="view"></div>
   </main>
 </div>
@@ -363,10 +388,18 @@ const P = {
   plus:'<path d="M12 5v14M5 12h14"/>', shield:'<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.500-5"/>',
   home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
   bell:'<path d="M6 16v-5a6 6 0 0112 0v5l1.5 2.5h-15zM10 21h4"/>',
+  atendimento:'<path d="M4 5h11v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-4"/>',
   pix:'<path d="M12 3.5l8.5 8.5-8.500 8.500L3.500 12zM8 8l4 4 4-4M8 16l4-4 4 4"/>',
 };
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
-const VIEWS = [['geral','Visão geral'],['turmas','Turmas'],['cobranca','Cobrança'],['mensagens','Mensagens'],['eventos','Eventos'],['fotos','Fotos'],['app','App do formando']];
+const PERFIS = {
+  dona: ['Dona', 'visão total', ['geral','turmas','cobranca','mensagens','atendimento','eventos','fotos','app']],
+  adm: ['Administrativo', 'turmas, cobrança, eventos e fotos, sem a visão financeira geral', ['turmas','cobranca','mensagens','atendimento','eventos','fotos','app']],
+  atend: ['Atendimento', 'só as conversas e a ficha de quem está falando, sem mudar valor nem contrato', ['atendimento']],
+};
+let perfil = 'dona';
+const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const VIEWS = [['geral','Visão geral'],['turmas','Turmas'],['cobranca','Cobrança'],['mensagens','Mensagens'],['atendimento','Atendimento'],['eventos','Eventos'],['fotos','Fotos'],['app','App do formando']];
 
 // ---------- base ----------
 const $ = s => document.querySelector(s);
@@ -378,11 +411,24 @@ function toast(t) { const e = $('#toast'); e.innerHTML = ic('check') + '<span>' 
 function go(v) { location.hash = v; menu(false); }
 function menu(on) { const a = $('aside'); on = on === undefined ? !a.classList.contains('open') : on; a.classList.toggle('open', on); $('#mbtn').setAttribute('aria-expanded', on); }
 function head(t, sub, tools = '') { return `<div class="top"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="tools">${tools}</div></div>`; }
-function render() {
+function drawNav(v) {
+  const ok = PERFIS[perfil][2], naoLidas = CONV.reduce((n, c) => n + c.un, 0);
+  $('#perf').innerHTML = '<div class="nlabel">VER COMO</div><div>' + Object.entries(PERFIS).map(([k, [n]]) => `<button class="${k === perfil ? 'on' : ''}" onclick="setPerfil('${k}')">${n}</button>`).join('') + '</div>';
+  $('#nav').innerHTML = '<div class="nlabel">GESTÃO</div>' + VIEWS.filter(([id]) => ok.includes(id)).map(([id, n]) => `${id === 'fotos' ? '<div class="nlabel">ENTREGA</div>' : ''}<button class="${id === v ? 'on' : ''}" onclick="go('${id}')">${ic(id)}${n}${id === 'cobranca' ? `<em>${atrasados.length}</em>` : id === 'atendimento' && naoLidas ? `<em>${naoLidas}</em>` : ''}</button>`).join('');
+}
+function setPerfil(k) {
+  perfil = k; menu(false);
   const v = location.hash.slice(1) || 'geral';
-  $('#nav').innerHTML = '<div class="nlabel">GESTÃO</div>' + VIEWS.map(([id, n], i) => `${i === 5 ? '<div class="nlabel">ENTREGA</div>' : ''}<button class="${id === v ? 'on' : ''}" onclick="go('${id}')">${ic(id)}${n}${id === 'cobranca' ? `<em>${atrasados.length}</em>` : ''}</button>`).join('');
-  $('#mcur').textContent = (VIEWS.find(x => x[0] === v) || VIEWS[0])[1];
-  (PAGES[v] || PAGES.geral)();
+  if (PERFIS[k][2].includes(v)) render(); else location.hash = PERFIS[k][2][0];
+}
+function render() {
+  const ok = PERFIS[perfil][2], v = location.hash.slice(1) || ok[0];
+  if (!ok.includes(v) || !PAGES[v]) { location.hash = ok[0]; return; }
+  drawNav(v);
+  $('#mcur').textContent = VIEWS.find(x => x[0] === v)[1];
+  $('#whoP').textContent = 'Perfil: ' + PERFIS[perfil][0];
+  $('#demoTxt').textContent = 'Demonstração com dados fictícios. Nomes, valores e escolas são inventados para mostrar como o sistema funciona.' + (perfil === 'dona' ? '' : ` Você está vendo como ${PERFIS[perfil][0]}: ${PERFIS[perfil][1]}.`);
+  PAGES[v]();
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', render);
@@ -508,6 +554,21 @@ const PAGES = {
       </tbody></table></div>
     </div>`;
     selRegua(2);
+  },
+
+  atendimento() {
+    $('#view').innerHTML = head('Atendimento', 'Todas as conversas do WhatsApp da empresa num lugar só, com a ficha de quem está falando ao lado.') + `
+    <div class="card kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div><small>${ic('atendimento')}Conversas abertas</small><b>${CONV.filter(c => c.st === 'aberta').length}</b><span>${CONV.filter(c => !c.dono).length} sem atendente</span></div>
+      <div><small>${ic('eventos')}Primeira resposta</small><b>6 min</b><span>média de hoje</span></div>
+      <div><small>${ic('check')}Resolvidas hoje</small><b>23</b><span>${delta(9, true)}sobre ontem</span></div>
+    </div>
+    <div class="crm mt">
+      <div class="card" style="padding:14px"><div class="chips" id="cvChips"></div><div class="cl" id="cvList"></div></div>
+      <div class="card" id="cvChat"></div>
+      <div class="card" id="cvFicha"></div>
+    </div>`;
+    cvDraw();
   },
 
   eventos() {
@@ -677,6 +738,46 @@ function pfTab(i) {
   ];
   $('#pfb').innerHTML = B[i];
 }
+
+// ---------- atendimento ----------
+const mk = (f, dono, st, un, jan, msgs) => ({f, dono, st, un, jan, msgs});
+const CONV = [
+  mk(atrasados[3], 'Você', 'aberta', 1, true, [['sys', 'Aviso automático · parcela em aberto há 3 dias · lido', '09:00'], ['in', 'Pode ser dia 10? Recebo no dia 8.', '09:12']]),
+  mk(emDia[9], '', 'aberta', 1, true, [['in', 'Bom dia! Quantos convites cada formando tem no baile?', '08:47']]),
+  mk(atrasados[7], 'Você', 'aberta', 2, true, [['sys', 'Aviso automático · parcela em aberto há 3 dias · lido', 'ontem'], ['in', 'Paguei ontem pelo boleto e ainda aparece em aberto', '08:31'], ['in', 'Segue o comprovante', '08:32']]),
+  mk(semana[4], 'Dani R.', 'aberta', 0, true, [['in', 'Oi, não achei o boleto deste mês', '08:05'], ['out', 'Olá! Segue o link da parcela, com PIX e boleto. Qualquer dúvida é só chamar.', '08:09']]),
+  mk(emDia[130], 'Você', 'resolvida', 0, true, [['in', 'As fotos da colação já saíram?', 'ontem'], ['out', 'Já sim! Estão no app, na aba Fotos.', 'ontem'], ['in', 'Achei, valeu!', 'ontem']]),
+  mk(semana[40], 'Dani R.', 'resolvida', 0, false, [['sys', 'Aviso automático · vence em 3 dias · lido', '24/12'], ['in', 'Já paguei, agradeço', '24/12']]),
+];
+const QK = ['Combinado! Mudamos o vencimento para o dia 10. Você recebe o novo link por aqui.', 'Conferimos aqui: o pagamento foi identificado e a parcela já está baixada. Obrigado!', 'Cada formando tem 4 convites no baile. Eles ficam no app, na aba Eventos.'];
+let cvSel = 0, cvF = 'minhas';
+function cvDraw() {
+  const F = [['minhas', 'Minhas', c => c.dono === 'Você'], ['livres', 'Sem atendente', c => !c.dono], ['todas', 'Todas', () => true]];
+  $('#cvChips').innerHTML = F.map(([k, n, fn]) => `<button class="${k === cvF ? 'on' : ''}" onclick="cvF='${k}';cvDraw()">${n}<b>${CONV.filter(fn).length}</b></button>`).join('');
+  const fn = F.find(x => x[0] === cvF)[2];
+  $('#cvList').innerHTML = CONV.map((c, i) => !fn(c) ? '' : `<div class="${i === cvSel ? 'on' : ''}" onclick="cvOpen(${i})"><span class="av lt">${ini(c.f.resp)}</span><div><b>${c.f.resp}</b><p>${esc(c.msgs[c.msgs.length - 1][1])}</p><small>${c.dono || 'Sem atendente'} · ${c.st}</small></div>${c.un ? `<span class="un">${c.un}</span>` : ''}</div>`).join('') || '<p class="note" style="padding:10px">Nenhuma conversa neste filtro.</p>';
+  const c = CONV[cvSel], f = c.f, t = turmas[f.turma], dc = ic('dcheck', 's'), gestao = perfil !== 'atend';
+  $('#cvChat').innerHTML = `<div class="hd">${pers(f.resp, 'Resp. de ' + f.nome + ' · ' + t.escola, 'lt')}<div class="row" style="gap:8px"><span class="tag ${c.st === 'aberta' ? 'warn' : 'ok'}">${c.st}</span>${c.dono ? '' : `<button class="btn s" onclick="cvTake()">Assumir</button>`}<button class="btn s" onclick="cvResolve()">${c.st === 'aberta' ? 'Resolver' : 'Reabrir'}</button></div></div>
+    <div class="cv" id="cvMsgs">${c.msgs.map(([d, m, h]) => d === 'sys' ? `<span class="day">${m}</span>` : d === 'in' ? `<div class="bubble">${esc(m)}<em>${h}</em></div>` : `<div class="reply">${esc(m)}<em>${h} ${dc}</em></div>`).join('')}</div>
+    ${c.jan ? `<div class="qk"><button onclick="cvPix()">Enviar PIX da parcela</button><button onclick="cvFill(0)">Combinar nova data</button><button onclick="cvFill(1)">Confirmar pagamento</button><button onclick="cvFill(2)">Convites do baile</button></div>
+    <div class="send"><input id="cvIn" type="text" placeholder="Escreva a resposta" aria-label="Resposta" onkeydown="if(event.key==='Enter')cvSend()"><button class="btn" onclick="cvSend()">Enviar</button></div>
+    <p class="note" style="margin:10px 0 0">Janela de 24 horas aberta: a resposta sai sem custo de mensagem.</p>`
+    : `<p class="note" style="margin:12px 0 8px">Passou de 24 horas desde a última mensagem dela. Para voltar a falar, só com um modelo aprovado.</p><button class="btn s" onclick="toast('Modelo aprovado enviado (demonstração)')">Enviar modelo aprovado</button>`}`;
+  $('#cvMsgs').scrollTop = 1e6;
+  $('#cvFicha').innerHTML = `<div class="hd"><div><h2>Ficha</h2><p>O que o atendente precisa saber</p></div></div>
+    ${pers(f.nome, t.escola + ' · ' + t.nivel)}
+    <div class="kv" style="margin-top:14px"><div><span>Parcela atual</span><b>${f.parcela}/${f.parcelas} · ${R$c(f.valor)}</b></div><div><span>Situação</span>${tagOf(f.status)}</div><div><span>Parcelas pagas</span><b>${f.parcela - 1}</b></div><div><span>Costuma pagar por</span><b>${f.meio}</b></div><div><span>Último aviso</span><span class="note">${tick(f.msg)}</span></div></div>
+    <div class="hd" style="margin:18px 0 8px"><h2>Anotações da equipe</h2></div>
+    <p class="note" style="margin:0">Dani R., 12/12: prefere contato depois das 18h.</p>
+    <div class="qk" style="margin-top:16px">${gestao ? `<button onclick="toast('Vencimento alterado (demonstração)')">Mudar vencimento</button><button onclick="go('cobranca')">Abrir cobrança</button>` : ''}<button onclick="toast('Anotação salva (demonstração)')">Anotar</button></div>
+    ${gestao ? '' : '<p class="note" style="margin:14px 0 0">Perfil Atendimento: vê as parcelas, mas não muda valor, vencimento nem contrato.</p>'}`;
+}
+function cvOpen(i) { cvSel = i; CONV[i].un = 0; cvDraw(); drawNav('atendimento'); if (innerWidth <= 1100) $('#cvChat').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+function cvFill(k) { const e = $('#cvIn'); e.value = QK[k]; e.focus(); }
+function cvSend(txt) { const c = CONV[cvSel], m = (txt || $('#cvIn').value).trim(); if (!m) return; c.msgs.push(['out', m, 'agora']); c.un = 0; if (!c.dono) c.dono = 'Você'; cvDraw(); drawNav('atendimento'); }
+function cvPix() { const f = CONV[cvSel].f; cvSend(`Segue o PIX da parcela ${f.parcela}/${f.parcelas} (${R$c(f.valor)}). É só tocar no link para pagar; a baixa é automática.`); }
+function cvTake() { CONV[cvSel].dono = 'Você'; cvDraw(); toast('Conversa atribuída a você'); }
+function cvResolve() { const c = CONV[cvSel]; c.st = c.st === 'aberta' ? 'resolvida' : 'aberta'; c.un = 0; cvDraw(); drawNav('atendimento'); toast(c.st === 'resolvida' ? 'Conversa resolvida' : 'Conversa reaberta'); }
 
 render();
 </script>
