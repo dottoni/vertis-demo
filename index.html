@@ -166,6 +166,19 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 .lock .hint{margin-top:auto;text-align:center;font-size:12px;color:#b4b8bf}
 .pf-n{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:14px;padding:11px 12px;margin-bottom:10px;font-size:13px}
 .pf-n svg{color:var(--gold-d);margin-top:1px}.pf-n b{display:block;font-weight:700}
+.pf-n.done{background:var(--ok-soft);border-color:#bfe2cf}.pf-n.done svg{color:var(--ok)}
+.sim{display:block;width:100%;margin-top:12px;padding:11px;border-radius:11px;border:1.5px dashed var(--gold-d);background:var(--gold-soft);color:#5f4610;font-weight:700;font-size:13px}
+.wait{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink3);margin-top:12px}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold-d);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.code{font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--line2);border-radius:8px;padding:8px;word-break:break-all;color:var(--ink2);margin-top:8px;text-align:left}
+.bars{height:46px;margin:12px 0 4px;background:repeating-linear-gradient(90deg,#17181b 0 2px,#fff 2px 3px,#17181b 3px 4px,#fff 4px 7px,#17181b 7px 10px,#fff 10px 12px)}
+.back{font-size:13px;font-weight:700;color:var(--ink2);padding:0 0 10px}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:22px auto 12px}.okc svg{width:30px;height:30px}
+.lnk{display:block;width:100%;text-align:center;margin-top:10px;font-size:12.5px;color:#b4b8bf;text-decoration:underline}
+.check small{display:block;color:var(--ink3);font-size:12.5px}
+.check .dotw{width:18px;height:18px;border-radius:50%;border:2px solid #cfd3d9;flex:none;margin-top:2px}
+.check.off b{color:var(--ink3);font-weight:600}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
 .trust>div{padding:16px 20px;border-left:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .trust>div:first-child{border:0}
@@ -240,7 +253,7 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
   .hide-m{display:none}.only-m{display:inline}#tb .bar{display:none}.find,.find input{width:100%}
   .chart{height:210px}.col i{width:46%}.col:nth-child(even) span{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation:none}}
 </style>
 </head>
 <body>
@@ -411,6 +424,7 @@ const PAGES = {
     const fun = [['Alunos nas turmas', previstosTot], ['Adesões assinadas', todos.length], ['Com as parcelas em dia', emDia.length + semana.length], ['Já escolheram as fotos', todos.filter(f => f.fotos).length]];
     const meios = [['PIX', 'var(--side)'], ['Boleto', 'var(--gold)'], ['Cartão', '#b9bdc4']].map(([m, c]) => [m, todos.filter(f => f.meio === m.toLowerCase() || f.meio === m).length / todos.length, c]);
     const feed = [[emDia[5], 'pagou a parcela', 'cash', 'ok', 'há 4 min'], [todos[40], 'assinou a adesão', 'pen', 'mute', 'há 18 min'], [atrasados[2], 'leu o lembrete de cobrança', 'mensagens', 'warn', 'há 31 min'], [emDia[60], 'pagou a parcela', 'cash', 'ok', 'há 47 min'], [todos[300], 'fechou o álbum de fotos', 'fotos', 'mute', 'há 1 h']];
+    if (pay.pago) { feed.unshift([{resp: 'Helena Almeida', nome: 'Beatriz Almeida', turma: 0}, 'pagou a parcela', 'cash', 'ok', 'agora']); feed.pop(); }
     $('#view').innerHTML = head('Bom dia, Mello Art', 'Sábado, 26 de dezembro de 2026. Veja como estão as turmas hoje.', `<button class="btn s" onclick="go('mensagens')">${ic('mensagens')}Mensagens</button><button class="btn g" onclick="toast('Nova turma criada (demonstração)')">${ic('plus')}Nova turma</button>`) + `
     <div class="card kpis">
       <div><small>${ic('turmas')}Turmas ativas</small><b>${turmas.length}</b><span>${delta(15, true)}4 a mais que em 2025</span></div>
@@ -528,11 +542,12 @@ const PAGES = {
     $('#view').innerHTML = head('App do formando', 'O que o responsável e o formando veem no celular. Abre por um link e fica na tela inicial do celular, sem loja de aplicativos.') + `
     <div class="grid c2" style="align-items:start">
       <div><div class="phone"><div class="screen"><div class="pf"><div class="pf-h"><img class="logo" src="logo-mello-art.png" alt=""><div><small>Colégio Horizonte · 3º ano do Ensino Médio</small><b>Olá, Beatriz</b></div></div><div class="pf-b" id="pfb"></div><div class="pf-t" id="pft"></div></div></div></div></div>
+      <div class="grid" style="align-content:start"><div class="card" id="payPanel"></div>
       <div class="card"><div class="hd"><div><h2>O que ele resolve sozinho</h2><p>Menos telefone tocando na sua equipe</p></div></div>
         ${['Assina a adesão e escolhe o pacote e o parcelamento','Vê as parcelas e paga por PIX, boleto ou cartão','Recebe o aviso antes do vencimento, no dia e em caso de atraso, direto na tela do celular','Recebe o comprovante assim que o pagamento cai','Acompanha as datas de ensaio, colação, missa e baile','Guarda os convites com QR Code para a entrada','Escolhe as fotos e fecha o álbum'].map(t => `<div class="check">${ic('check')}<div>${t}</div></div>`).join('')}
-        <p class="note" style="margin:14px 0 0">Cada pagamento cai na conta da sua empresa e dá baixa sozinho no painel.</p></div>
+        <p class="note" style="margin:14px 0 0">Cada pagamento cai na conta da sua empresa e dá baixa sozinho no painel.</p></div></div>
     </div>`;
-    pfTab(0);
+    pfTab(0); payPanel();
   },
 };
 
@@ -599,17 +614,63 @@ function selRegua(i, canal) {
     <span class="day">Hoje</span><div class="bubble has">${fill(wa)}<em>${i === 2 ? '14:00' : '09:00'} ${dc}</em></div><div class="cta">${cta}</div>${conversa}`;
 }
 
+let pay = {step: '', pago: false, meio: 'PIX'};
+function payGo(step, meio) {
+  pay.step = step; if (meio) pay.meio = meio;
+  if (step === 'ok') { pay.pago = true; toast('Baixa automática: parcela 9 de Beatriz marcada como paga'); }
+  pfTab(0); payPanel();
+}
+function payReset() { pay = {step: '', pago: false, meio: 'PIX'}; pfTab(0); payPanel(); }
+function payPanel() {
+  const el = $('#payPanel'); if (!el) return;
+  const ok = pay.pago, st = [
+    ['Cobrança gerada', 'Parcela 9 de 24 · R$ 133,33 · PIX e boleto prontos', true],
+    ['Pagamento recebido', ok ? pay.meio + ' · hoje, 09:07 · direto na conta da empresa' : pay.step ? 'O responsável está com o pagamento aberto no celular' : 'Aguardando o responsável pagar', ok],
+    ['Baixa na parcela', ok ? 'Feita sozinha, sem ninguém conferir extrato' : 'Acontece sozinha quando o pagamento entra', ok],
+    ['Comprovante no app', ok ? 'Enviado ao responsável na mesma hora' : 'Vai para o responsável assim que a baixa é feita', ok],
+    ['Avisos de cobrança', ok ? 'Parados para esta parcela: ninguém é cobrado depois de pagar' : 'Seguem a régua até o pagamento entrar', ok],
+  ];
+  el.innerHTML = `<div class="hd"><div><h2>Enquanto isso, no painel da empresa</h2><p>${ok || pay.step ? 'O que o sistema faz sem ninguém da equipe tocar' : 'Toque em "Pagar com PIX" no celular e acompanhe aqui'}</p></div><span class="tag ${ok ? 'ok' : 'warn'}">${ok ? 'parcela 9 paga' : 'parcela 9 a vencer'}</span></div>
+    ${st.map(([t, d, on]) => `<div class="check ${on ? '' : 'off'}">${on ? ic('check') : '<span class="dotw"></span>'}<div><b>${t}</b><small>${d}</small></div></div>`).join('')}
+    ${ok || pay.step ? `<button class="btn s" style="margin-top:14px" onclick="payReset()">Recomeçar a simulação</button>` : ''}
+    <p class="note" style="margin:14px 0 0">PIX dá baixa em segundos. Boleto compensa em 1 a 2 dias úteis e também dá baixa sozinho.</p>`;
+}
+
 function pfTab(i) {
   const T = [['Início', 'home'], ['Parcelas', 'list'], ['Eventos', 'eventos'], ['Fotos', 'fotos']];
-  $('#pft').innerHTML = T.map(([n, k], j) => `<button class="${i === j ? 'on' : ''}" onclick="pfTab(${j})">${ic(k)}${n}</button>`).join('');
+  $('#pft').innerHTML = T.map(([n, k], j) => `<button class="${i === j ? 'on' : ''}" onclick="pay.step='';pfTab(${j});payPanel()">${ic(k)}${n}</button>`).join('');
   seed = 77;
+  const qr = () => `<div class="qr">${Array.from({length: 144}, () => `<i class="${rnd() < .48 ? 'o' : ''}"></i>`).join('')}</div>`;
+  const voltar = `<button class="back" onclick="payGo('')">‹ Voltar</button>`;
+  const PASSO = {
+    pix: () => `${voltar}<div class="pf-c" style="text-align:center"><span class="note">Parcela 9 de 24</span><div style="font-size:24px;font-weight:800;letter-spacing:-.02em">R$ 133,33</div>${qr()}<span class="note">Aponte a câmera do banco ou copie o código</span>
+      <div class="code">00020126580014br.gov.bcb.pix0136demonstracao-vertis-parcela-95204000053039865406133.335802BR6009SAO PAULO</div>
+      <button class="pix" onclick="toast('Código PIX copiado (demonstração)')">Copiar código PIX</button></div>
+      <div class="wait"><i class="spin"></i>Aguardando o pagamento</div>
+      <button class="sim" onclick="payGo('ok','PIX')">Demonstração: simular o pagamento feito</button>`,
+    boleto: () => `${voltar}<div class="pf-c"><span class="note">Boleto · parcela 9 de 24</span><div style="font-size:24px;font-weight:800;letter-spacing:-.02em">R$ 133,33</div><span class="note">Vence em 05/01/2027</span>
+      <div class="bars"></div><div class="code">00000.00000 00000.000000 00000.000000 0 00000000013333</div>
+      <button class="pix" onclick="toast('Linha digitável copiada (demonstração)')">Copiar linha digitável</button>
+      <div class="note" style="margin-top:10px;text-align:center">O boleto também traz QR Code de PIX. Compensa em 1 a 2 dias úteis.</div></div>
+      <div class="wait"><i class="spin"></i>Aguardando a compensação</div>
+      <button class="sim" onclick="payGo('ok','Boleto')">Demonstração: simular o boleto compensado</button>`,
+    ok: () => `<div style="text-align:center"><div class="okc">${ic('check')}</div><b style="font-size:19px;font-weight:800">Pagamento confirmado</b>
+      <div class="note" style="margin:6px 0 16px">Parcela 9 de 24 · R$ 133,33<br>${pay.meio} · 28/12/2026 às 09:07</div></div>
+      <div class="pf-c"><b>A baixa já foi feita</b><div class="note">Você não precisa enviar comprovante para ninguém.</div></div>
+      <button class="pix" style="background:var(--side);color:#fff" onclick="toast('Comprovante aberto (demonstração)')">Ver comprovante</button>
+      <button class="sim" style="border-style:solid;background:#fff" onclick="payGo('')">Voltar ao início</button>`,
+  };
+  if (i === 0 && pay.step) { $('#pfb').innerHTML = PASSO[pay.step](); return; }
+  const p = pay.pago;
   const B = [
-    `<div class="pf-n">${ic('bell')}<div><b>Lembrete: sua parcela vence em 05/01</b><span class="note">Aviso do app · hoje, 09:00</span></div></div>
-     <div class="pf-c hero"><span class="note">Próxima parcela · 9 de 24</span><div style="font-size:28px;font-weight:800;margin:4px 0;letter-spacing:-.02em">R$ 133,33</div><span class="note">Vence em 05/01/2027</span><button class="pix" onclick="toast('Código PIX copiado (demonstração)')">${ic('pix')}Pagar com PIX</button><div style="text-align:center;margin-top:10px" class="note">Boleto ou cartão</div></div>
-     <div class="pf-c"><div class="row" style="justify-content:space-between"><b>8 de 24 pagas</b><span class="note">R$ 1.066,64</span></div><div class="bar" style="margin-top:9px"><i class="g" style="width:33%"></i></div></div>
+    `${p ? `<div class="pf-n done">${ic('check')}<div><b>Parcela 9 paga</b><span class="note">${pay.meio} · hoje, 09:07 · comprovante salvo</span></div></div>`
+        : `<div class="pf-n">${ic('bell')}<div><b>Lembrete: sua parcela vence em 05/01</b><span class="note">Aviso do app · hoje, 09:00</span></div></div>`}
+     <div class="pf-c hero"><span class="note">Próxima parcela · ${p ? 10 : 9} de 24</span><div style="font-size:28px;font-weight:800;margin:4px 0;letter-spacing:-.02em">R$ 133,33</div><span class="note">Vence em ${p ? '05/02' : '05/01'}/2027</span>
+       ${p ? `<button class="pix" onclick="toast('Na demonstração, a simulação vale para a parcela 9')">${ic('pix')}Adiantar com PIX</button>` : `<button class="pix" onclick="payGo('pix')">${ic('pix')}Pagar com PIX</button><button class="lnk" onclick="payGo('boleto')">Pagar com boleto</button>`}</div>
+     <div class="pf-c"><div class="row" style="justify-content:space-between"><b>${p ? 9 : 8} de 24 pagas</b><span class="note">${p ? 'R$ 1.199,97' : 'R$ 1.066,64'}</span></div><div class="bar" style="margin-top:9px"><i class="g" style="width:${p ? 37.5 : 33}%"></i></div></div>
      <div class="pf-c"><b>Baile de formatura</b><div class="note">Sábado, 16/01, 20h · Espaço Vila Real</div></div>`,
-    `<div class="list">${Array.from({length: 7}, (_, j) => `<div><div><b>Parcela ${j + 6} de 24</b><div class="note">${['05/10','05/11','05/12','05/01','05/02','05/03','05/04'][j]} · R$ 133,33</div></div><span class="tag ${j < 3 ? 'ok' : 'mute'}">${j < 3 ? 'paga' : 'a vencer'}</span></div>`).join('')}</div>`,
-    `<div class="pf-c" style="text-align:center"><b>Baile · convite 1 de 4</b><div class="qr">${Array.from({length: 144}, () => `<i class="${rnd() < .48 ? 'o' : ''}"></i>`).join('')}</div><div class="note">Mostre na entrada</div></div>
+    `<div class="list">${Array.from({length: 7}, (_, j) => { const paga = j < 3 || (j === 3 && p); return `<div><div><b>Parcela ${j + 6} de 24</b><div class="note">${['05/10','05/11','05/12','05/01','05/02','05/03','05/04'][j]} · R$ 133,33</div></div><span class="tag ${paga ? 'ok' : 'mute'}">${paga ? 'paga' : 'a vencer'}</span></div>`; }).join('')}</div>`,
+    `<div class="pf-c" style="text-align:center"><b>Baile · convite 1 de 4</b>${qr()}<div class="note">Mostre na entrada</div></div>
      <div class="list"><div><div><b>Missa</b><div class="note">09/01 · Igreja Matriz</div></div></div><div><div><b>Colação</b><div class="note">14/01 · Auditório da escola</div></div></div></div>`,
     `<div class="photos" style="grid-template-columns:repeat(3,1fr);gap:6px">${Array.from({length: 9}, (_, j) => photo(j + 20, j % 4 === 0)).join('')}</div>
      <button class="pix" style="background:var(--side);color:#fff" onclick="toast('Álbum fechado (demonstração)')">Fechar álbum</button>`,
