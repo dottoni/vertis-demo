@@ -144,6 +144,26 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 .step .rate{margin-left:auto;text-align:right;font-size:12px;color:var(--ink3);white-space:nowrap}.step .rate b{display:block;font-size:14px;color:var(--ink);font-weight:800}
 .sw{width:36px;height:21px;border-radius:99px;background:var(--ok);position:relative;flex:none}
 .sw::after{content:"";position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff}
+.ch{display:inline-flex;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line2);color:var(--ink2);margin:6px 4px 0 0;white-space:nowrap}
+.ch.a{background:var(--side);color:var(--gold)}.ch.w{background:var(--ok-soft);color:var(--ok)}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ladder>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ladder>div:first-child{background:var(--side);color:#fff;border-color:var(--side)}
+.ladder>div:first-child small,.ladder>div:first-child span{color:#b4b8bf}.ladder>div:first-child em{color:var(--gold)}
+.ladder em{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--gold-d)}
+.ladder b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.ladder strong{display:block;font-weight:700}.ladder span{font-size:12.5px;color:var(--ink3)}
+.lock{flex:1;background:linear-gradient(165deg,#34322c,#17181b 60%);color:#fff;display:flex;flex-direction:column;padding:38px 12px 16px}
+.lock .hr{text-align:center;font-size:54px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.lock .dt{text-align:center;font-size:13px;color:#c9ccd2;margin:6px 0 30px}
+.push{background:rgba(255,255,255,.16);border-radius:18px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35;cursor:pointer}
+.push .logo{width:36px;height:36px;border-radius:9px}
+.push small{display:flex;justify-content:space-between;color:#c9ccd2;font-size:11.5px;margin-bottom:2px}
+.push b{display:block;font-weight:700}
+.push.old{opacity:.55;margin-top:8px}
+.lock .hint{margin-top:auto;text-align:center;font-size:12px;color:#b4b8bf}
+.pf-n{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:14px;padding:11px 12px;margin-bottom:10px;font-size:13px}
+.pf-n svg{color:var(--gold-d);margin-top:1px}.pf-n b{display:block;font-weight:700}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
 .trust>div{padding:16px 20px;border-left:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .trust>div:first-child{border:0}
@@ -211,7 +231,7 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
   .brand{padding:0 6px 0 2px;font-size:0;gap:0}.nlabel,.who{display:none}
   nav{flex-direction:row}nav button{padding:8px 11px}nav svg{display:none}
   main{padding:0 16px 40px}.demo{margin:0 -16px;padding:8px 16px}
-  .c2{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust>div{border-left:0;border-top:1px solid var(--line)}.trust>div:first-child{border:0}
+  .c2{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust>div{border-left:0;border-top:1px solid var(--line)}.trust>div:first-child{border:0}
   h1{font-size:22px}.kpis b{font-size:22px}.kpis>div{padding:16px}
   .hide-m{display:none}.find,.find input{width:100%}
   .chart{height:210px}.col i{width:46%}.col:nth-child(even) span{display:none}
@@ -296,14 +316,16 @@ const eventos = Array.from({length: 9}, (_, i) => {
 });
 
 const REGUA = [
-  ['Boas-vindas na adesão', 'Assim que o responsável assina', 'Olá, {resp}! A adesão de {nome} na formatura do {escola} foi confirmada.\n\nPelo link abaixo você acompanha parcelas, datas dos eventos e fotos.', 'Abrir o app do formando', 96],
-  ['3 dias antes do vencimento', 'Lembrete simples, sem cobrança', 'Olá, {resp}. A parcela {p} de {nome} ({escola}) vence em 3 dias: {valor}.\n\nSe já pagou, pode desconsiderar.', 'Ver parcela', 88],
-  ['No dia do vencimento', 'Com o PIX copia e cola', 'Olá, {resp}. Hoje vence a parcela {p} de {nome}: {valor}.\n\nToque abaixo para pagar por PIX, boleto ou cartão.', 'Pagar agora', 84],
-  ['3 dias depois', 'Só para quem não pagou', 'Olá, {resp}. Não identificamos o pagamento da parcela {p} de {nome} ({valor}).\n\nPrecisa de uma nova data? É só responder aqui.', 'Pagar agora', 79],
-  ['10 dias depois', 'Abre conversa com a equipe', 'Olá, {resp}. A parcela {p} de {nome} segue em aberto.\n\nQueremos ajudar a resolver. Responda esta mensagem para falar com a nossa equipe.', 'Falar com a equipe', 71],
-  ['Aviso de evento', '7 dias e 1 dia antes', 'Olá, {resp}! O baile do {escola} é neste sábado, às 20h, no Espaço Vila Real.\n\nOs convites de {nome} já estão no app.', 'Ver convites', 93],
-  ['Fotos liberadas', 'Quando o álbum da turma entra no ar', 'Olá, {resp}! As fotos da formatura de {nome} já estão disponíveis.\n\nEscolha as preferidas e monte o álbum pelo app.', 'Ver as fotos', 90],
+  ['Boas-vindas na adesão', 'Assim que o responsável assina', 'Olá, {resp}! A adesão de {nome} na formatura do {escola} foi confirmada.\n\nPelo link abaixo você acompanha parcelas, datas dos eventos e fotos.', 'Abrir o app do formando', 96, [['WhatsApp','w']], null, 'É a mensagem que leva o link do app. A partir dela, os avisos passam a sair pelo app.'],
+  ['3 dias antes do vencimento', 'Lembrete simples, sem cobrança', 'Olá, {resp}. A parcela {p} de {nome} ({escola}) vence em 3 dias: {valor}.\n\nSe já pagou, pode desconsiderar.', 'Ver parcela', 88, [['App','a'],['E-mail','']], ['Parcela {p} vence em 3 dias', '{valor}, com vencimento em 05/01. Toque para ver ou pagar.'], 'Lembrete simples não usa WhatsApp: sai pelo app e pelo e-mail.'],
+  ['No dia do vencimento', 'Com o PIX copia e cola', 'Olá, {resp}. Hoje vence a parcela {p} de {nome}: {valor}.\n\nToque abaixo para pagar por PIX, boleto ou cartão.', 'Pagar agora', 84, [['App','a'],['E-mail',''],['WhatsApp se não abrir','w']], ['Sua parcela vence hoje', 'Parcela {p} de {nome}: {valor}. Toque para pagar com PIX.'], 'O WhatsApp só sai às 14h, e só para quem não abriu o aviso do app.'],
+  ['3 dias depois', 'Só para quem não pagou', 'Olá, {resp}. Não identificamos o pagamento da parcela {p} de {nome} ({valor}).\n\nPrecisa de uma nova data? É só responder aqui.', 'Pagar agora', 79, [['App','a'],['E-mail',''],['WhatsApp se não abrir','w']], ['Parcela em aberto', 'A parcela {p} de {nome} venceu há 3 dias. Toque para pagar ou pedir nova data.'], 'O WhatsApp só sai no dia seguinte, para quem não abriu o aviso do app.'],
+  ['10 dias depois', 'Abre conversa com a equipe', 'Olá, {resp}. A parcela {p} de {nome} segue em aberto.\n\nQueremos ajudar a resolver. Responda esta mensagem para falar com a nossa equipe.', 'Falar com a equipe', 71, [['App','a'],['WhatsApp','w']], ['Vamos resolver juntos?', 'A parcela {p} de {nome} segue em aberto. Toque para falar com a nossa equipe.'], 'Com 10 dias de atraso, o WhatsApp sai para todos em aberto, para abrir conversa.'],
+  ['Aviso de evento', '7 dias e 1 dia antes', 'Olá, {resp}! O baile do {escola} é neste sábado, às 20h, no Espaço Vila Real.\n\nOs convites de {nome} já estão no app.', 'Ver convites', 93, [['App','a'],['E-mail','']], ['Baile neste sábado, às 20h', 'Espaço Vila Real. Os convites de {nome} já estão no app.'], 'Aviso de evento não usa WhatsApp: sai pelo app e pelo e-mail.'],
+  ['Fotos liberadas', 'Quando o álbum da turma entra no ar', 'Olá, {resp}! As fotos da formatura de {nome} já estão disponíveis.\n\nEscolha as preferidas e monte o álbum pelo app.', 'Ver as fotos', 90, [['App','a'],['E-mail','']], ['As fotos chegaram', 'Veja as fotos da formatura de {nome} e monte o álbum.'], 'Aviso de fotos não usa WhatsApp: sai pelo app e pelo e-mail.'],
 ];
+
+const AVISOS = todos.length * 3 + 212;
 
 // ---------- ícones ----------
 const P = {
@@ -322,6 +344,7 @@ const P = {
   alert:'<path d="M12 4l9 15.5H3zM12 10v4.5M12 17.2v.1"/>', pen:'<path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5l3.5 3.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', shield:'<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.500-5"/>',
   home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0112 0v5l1.5 2.5h-15zM10 21h4"/>',
   pix:'<path d="M12 3.5l8.5 8.5-8.500 8.500L3.500 12zM8 8l4 4 4-4M8 16l4-4 4 4"/>',
 };
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
@@ -409,8 +432,8 @@ const PAGES = {
     <div class="grid c3 mt">
       <div class="card"><div class="hd"><h2>Próximos eventos</h2><button class="btn s" onclick="go('eventos')">Agenda</button></div><div class="list">${eventos.slice(0, 3).map(evLine).join('')}</div></div>
       <div class="card"><div class="hd"><h2>Acontecendo agora</h2></div><div class="feed">${feed.map(([f, a, i, c, q]) => `<div><span class="ic ${c}">${ic(i)}</span><div><b>${f.resp}</b> ${a}<small>${f.nome} · ${turmas[f.turma].escola} · ${q}</small></div></div>`).join('')}</div></div>
-      <div class="card"><div class="hd"><h2>Mensagens em dezembro</h2><button class="btn s" onclick="go('mensagens')">Abrir</button></div>
-        <div class="kv"><div><span>Enviadas</span><b>${N(todos.length * 3 + 212)}</b></div><div><span>Entregues</span><b>98%</b></div><div><span>Lidas</span><b>81%</b></div><div><span>Pagaram em até 2 dias depois do lembrete</span><b>37%</b></div><div><span>Responsáveis que saíram da lista</span><b>6</b></div></div></div>
+      <div class="card"><div class="hd"><h2>Avisos em dezembro</h2><button class="btn s" onclick="go('mensagens')">Abrir</button></div>
+        <div class="kv"><div><span>Enviados</span><b>${N(AVISOS)}</b></div><div><span>Sem custo de mensagem (app e e-mail)</span><b>76%</b></div><div><span>Entregues</span><b>98%</b></div><div><span>Lidas</span><b>81%</b></div><div><span>Pagaram em até 2 dias depois do lembrete</span><b>37%</b></div><div><span>Responsáveis que saíram da lista</span><b>6</b></div></div></div>
     </div>`;
   },
 
@@ -440,21 +463,27 @@ const PAGES = {
   mensagens() {
     seed = 5;
     const dias = Array.from({length: 14}, (_, i) => ({d: 13 + i, n: int(90, 210) + ([15, 20, 25].includes(13 + i) ? 260 : 0)})), mx = Math.ceil(Math.max(...dias.map(x => x.n)) / 100) * 100;
-    $('#view').innerHTML = head('Mensagens', 'Os avisos saem sozinhos, na hora certa, pelo WhatsApp oficial da sua empresa.', `<button class="btn s" onclick="toast('Modelo novo enviado para aprovação (demonstração)')">${ic('plus')}Novo modelo</button>`) + `
+    $('#view').innerHTML = head('Mensagens', 'Os avisos saem sozinhos, na hora certa: primeiro pelo app, sem custo por envio. O WhatsApp oficial fica para quem não abriu.', `<button class="btn s" onclick="toast('Modelo novo enviado para aprovação (demonstração)')">${ic('plus')}Novo modelo</button>`) + `
     <div class="card trust">
       <div><span class="ic">${ic('shield')}</span><div><b>Número oficial da empresa</b><span class="note">Conectado direto à Meta, com o nome e o selo da empresa.</span></div></div>
       <div><span class="ic">${ic('check')}</span><div><b>Modelos aprovados</b><span class="note">Cada tipo de mensagem é aprovado pela Meta antes de ser usado.</span></div></div>
       <div><span class="ic">${ic('users')}</span><div><b>Só recebe quem aceitou</b><span class="note">O responsável autoriza na adesão e pode sair quando quiser.</span></div></div>
     </div>
+    <div class="card mt"><div class="hd"><div><h2>Escada de avisos</h2><p>Cada aviso começa pelo caminho que não custa nada e só sobe de degrau se ninguém abrir</p></div><span class="tag ok">${N(Math.round(AVISOS * .76))} avisos sem custo de mensagem</span></div>
+      <div class="ladder">
+        <div><em>1º · APP DO FORMANDO</em><b>58%</b><strong>Resolvidos pela notificação</strong><span>${N(Math.round(AVISOS * .58))} avisos. Aparece na tela do celular, sem custo por envio.</span></div>
+        <div><em>2º · E-MAIL</em><b>18%</b><strong>Abertos pelo e-mail</strong><span>${N(Math.round(AVISOS * .18))} avisos. Vai junto com a notificação, para quem não instalou o app.</span></div>
+        <div><em>3º · WHATSAPP OFICIAL</em><b>24%</b><strong>Precisaram de WhatsApp</strong><span>${N(Math.round(AVISOS * .24))} mensagens pagas, em vez de ${N(AVISOS)}.</span></div>
+      </div></div>
     <div class="grid c32 mt">
-      <div class="card"><div class="hd"><div><h2>Régua automática</h2><p>Toque numa etapa para ver a mensagem</p></div><span class="tag ok">7 etapas ligadas</span></div><div id="regua"></div></div>
-      <div><div class="phone"><div class="screen" id="chat"></div></div></div>
+      <div class="card"><div class="hd"><div><h2>Régua automática</h2><p>Toque numa etapa para ver o aviso em cada canal</p></div><span class="tag ok">7 etapas ligadas</span></div><div id="regua"></div></div>
+      <div><div style="text-align:center;margin-bottom:12px"><div class="seg" id="canal"></div></div><div class="phone"><div class="screen" id="chat"></div></div><p class="note" id="canalNote" style="text-align:center;max-width:300px;margin:12px auto 0"></p></div>
     </div>
     <div class="grid c32 mt">
-      <div class="card"><div class="hd"><div><h2>Envios por dia</h2><p>Últimos 14 dias de dezembro; os picos são os dias de vencimento</p></div></div>
-        <div class="chart" style="height:190px"><div class="y"><span>${mx}</span><span>${mx * .75}</span><span>${mx / 2}</span><span>${mx / 4}</span><span>0</span></div><div class="plot">${dias.map(x => `<div class="col ${x.n > 300 ? 'now' : ''}"><i class="r" style="height:${x.n / mx * 100}%;width:62%;max-width:26px"></i><span>${x.d}</span><div class="tip">${x.d}/12 · ${x.n} mensagens</div></div>`).join('')}</div></div></div>
+      <div class="card"><div class="hd"><div><h2>Avisos por dia</h2><p>Últimos 14 dias de dezembro; os picos são os dias de vencimento</p></div></div>
+        <div class="chart" style="height:190px"><div class="y"><span>${mx}</span><span>${mx * .75}</span><span>${mx / 2}</span><span>${mx / 4}</span><span>0</span></div><div class="plot">${dias.map(x => `<div class="col ${x.n > 300 ? 'now' : ''}"><i class="r" style="height:${x.n / mx * 100}%;width:62%;max-width:26px"></i><span>${x.d}</span><div class="tip">${x.d}/12 · ${x.n} avisos</div></div>`).join('')}</div></div></div>
       <div class="card scroll"><div class="hd"><h2>Últimos envios</h2></div><table><tbody>
-        ${[emDia[9], semana[4], atrasados[7], emDia[130], semana[40], atrasados[30]].map((f, i) => `<tr><td>${pers(f.resp, REGUA[(i * 3) % 7][0], 'lt')}</td><td class="n note">${tick(f.msg)}</td></tr>`).join('')}
+        ${[emDia[9], semana[4], atrasados[7], emDia[130], semana[40], atrasados[30]].map((f, i) => `<tr><td>${pers(f.resp, REGUA[(i * 3) % 7][0] + ' · ' + ['WhatsApp', 'app', 'e-mail'][i % 3], 'lt')}</td><td class="n note">${tick(f.msg)}</td></tr>`).join('')}
       </tbody></table></div>
     </div>`;
     selRegua(2);
@@ -489,11 +518,11 @@ const PAGES = {
   },
 
   app() {
-    $('#view').innerHTML = head('App do formando', 'O que o responsável e o formando veem no celular. Abre por um link, sem instalar nada.') + `
+    $('#view').innerHTML = head('App do formando', 'O que o responsável e o formando veem no celular. Abre por um link e fica na tela inicial do celular, sem loja de aplicativos.') + `
     <div class="grid c2" style="align-items:start">
       <div><div class="phone"><div class="screen"><div class="pf"><div class="pf-h"><img class="logo" src="logo-mello-art.png" alt=""><div><small>Colégio Horizonte · 3º ano do Ensino Médio</small><b>Olá, Beatriz</b></div></div><div class="pf-b" id="pfb"></div><div class="pf-t" id="pft"></div></div></div></div></div>
       <div class="card"><div class="hd"><div><h2>O que ele resolve sozinho</h2><p>Menos telefone tocando na sua equipe</p></div></div>
-        ${['Assina a adesão e escolhe o pacote e o parcelamento','Vê as parcelas e paga por PIX, boleto ou cartão','Recebe o comprovante e o aviso de vencimento no WhatsApp','Acompanha as datas de ensaio, colação, missa e baile','Guarda os convites com QR Code para a entrada','Escolhe as fotos e fecha o álbum'].map(t => `<div class="check">${ic('check')}<div>${t}</div></div>`).join('')}
+        ${['Assina a adesão e escolhe o pacote e o parcelamento','Vê as parcelas e paga por PIX, boleto ou cartão','Recebe o aviso antes do vencimento, no dia e em caso de atraso, direto na tela do celular','Recebe o comprovante assim que o pagamento cai','Acompanha as datas de ensaio, colação, missa e baile','Guarda os convites com QR Code para a entrada','Escolhe as fotos e fecha o álbum'].map(t => `<div class="check">${ic('check')}<div>${t}</div></div>`).join('')}
         <p class="note" style="margin:14px 0 0">Cada pagamento cai na conta da sua empresa e dá baixa sozinho no painel.</p></div>
     </div>`;
     pfTab(0);
@@ -543,14 +572,24 @@ function fillCob(filtro) {
   $('#more').textContent = lista.length > 40 ? `Mostrando 40 de ${N(lista.length)}.` : '';
 }
 
-function selRegua(i) {
-  $('#regua').innerHTML = REGUA.map(([t, q, , , lida], j) => `<div class="step ${i === j ? 'on' : ''}" onclick="selRegua(${j})"><span class="dot">${j + 1}</span><div><b>${t}</b><small>${q}</small></div><div class="rate"><b>${lida}%</b>lidas</div><span class="sw" title="Ligada"></span></div>`).join('');
+function selRegua(i, canal) {
+  const [, , wa, cta, , , push, nota] = REGUA[i];
+  canal = canal || (push ? 'app' : 'wa');
+  $('#regua').innerHTML = REGUA.map(([t, q, , , lida, ch], j) => `<div class="step ${i === j ? 'on' : ''}" onclick="selRegua(${j})"><span class="dot">${j + 1}</span><div><b>${t}</b><small>${q}</small>${ch.map(([n, c]) => `<span class="ch ${c}">${n}</span>`).join('')}</div><div class="rate"><b>${lida}%</b>lidas</div><span class="sw" title="Ligada"></span></div>`).join('');
   const f = atrasados[3], t = turmas[f.turma], dc = ic('dcheck', 's');
-  const txt = REGUA[i][2].replace(/{resp}/g, f.resp.split(' ')[0]).replace(/{nome}/g, f.nome.split(' ')[0]).replace(/{escola}/g, t.escola).replace('{p}', f.parcela + '/' + f.parcelas).replace('{valor}', R$c(f.valor));
+  const fill = x => x.replace(/{resp}/g, f.resp.split(' ')[0]).replace(/{nome}/g, f.nome.split(' ')[0]).replace(/{escola}/g, t.escola).replace('{p}', f.parcela + '/' + f.parcelas).replace('{valor}', R$c(f.valor));
+  $('#canal').innerHTML = push ? `<button class="${canal === 'app' ? 'on' : ''}" onclick="selRegua(${i},'app')">Aviso do app</button><button class="${canal === 'wa' ? 'on' : ''}" onclick="selRegua(${i},'wa')">WhatsApp</button>` : '<button class="on">WhatsApp</button>';
+  $('#canalNote').textContent = canal === 'app' ? 'Sem custo por envio. ' + nota : nota;
+  if (canal === 'app') {
+    $('#chat').innerHTML = `<div class="lock"><div class="hr">09:00</div><div class="dt">Tela de bloqueio do celular</div>
+      <div class="push" onclick="go('app')"><img class="logo" src="logo-mello-art.png" alt=""><div style="flex:1;min-width:0"><small><span>Mello Art</span><span>agora</span></small><b>${fill(push[0])}</b>${fill(push[1])}</div></div>
+      <div class="hint">O toque abre o app direto na parcela</div></div>`;
+    return;
+  }
   const conversa = i === 3 ? `<div class="reply">Pode ser dia 10? Recebo no dia 8.</div><div class="bubble">Combinado! Mudamos o vencimento para 10/01. Você recebe o novo link aqui.<em>09:14 ${dc}</em></div>`
-    : i === 2 ? `<div class="reply">Paguei agora pelo PIX</div><div class="bubble">Pagamento confirmado. Obrigado! O comprovante está no app.<em>09:06 ${dc}</em></div>` : '';
+    : i === 2 ? `<div class="reply">Paguei agora pelo PIX</div><div class="bubble">Pagamento confirmado. Obrigado! O comprovante está no app.<em>14:06 ${dc}</em></div>` : '';
   $('#chat').innerHTML = `<div class="chat-h"><img class="logo" src="logo-mello-art.png" alt=""><div>Mello Art Produções e Eventos<small>Conta comercial oficial</small></div></div>
-    <span class="day">Hoje</span><div class="bubble has">${txt}<em>09:00 ${dc}</em></div><div class="cta">${REGUA[i][3]}</div>${conversa}`;
+    <span class="day">Hoje</span><div class="bubble has">${fill(wa)}<em>${i === 2 ? '14:00' : '09:00'} ${dc}</em></div><div class="cta">${cta}</div>${conversa}`;
 }
 
 function pfTab(i) {
@@ -558,7 +597,8 @@ function pfTab(i) {
   $('#pft').innerHTML = T.map(([n, k], j) => `<button class="${i === j ? 'on' : ''}" onclick="pfTab(${j})">${ic(k)}${n}</button>`).join('');
   seed = 77;
   const B = [
-    `<div class="pf-c hero"><span class="note">Próxima parcela · 9 de 24</span><div style="font-size:28px;font-weight:800;margin:4px 0;letter-spacing:-.02em">R$ 133,33</div><span class="note">Vence em 05/01/2027</span><button class="pix" onclick="toast('Código PIX copiado (demonstração)')">${ic('pix')}Pagar com PIX</button><div style="text-align:center;margin-top:10px" class="note">Boleto ou cartão</div></div>
+    `<div class="pf-n">${ic('bell')}<div><b>Lembrete: sua parcela vence em 05/01</b><span class="note">Aviso do app · hoje, 09:00</span></div></div>
+     <div class="pf-c hero"><span class="note">Próxima parcela · 9 de 24</span><div style="font-size:28px;font-weight:800;margin:4px 0;letter-spacing:-.02em">R$ 133,33</div><span class="note">Vence em 05/01/2027</span><button class="pix" onclick="toast('Código PIX copiado (demonstração)')">${ic('pix')}Pagar com PIX</button><div style="text-align:center;margin-top:10px" class="note">Boleto ou cartão</div></div>
      <div class="pf-c"><div class="row" style="justify-content:space-between"><b>8 de 24 pagas</b><span class="note">R$ 1.066,64</span></div><div class="bar" style="margin-top:9px"><i class="g" style="width:33%"></i></div></div>
      <div class="pf-c"><b>Baile de formatura</b><div class="note">Sábado, 16/01, 20h · Espaço Vila Real</div></div>`,
     `<div class="list">${Array.from({length: 7}, (_, j) => `<div><div><b>Parcela ${j + 6} de 24</b><div class="note">${['05/10','05/11','05/12','05/01','05/02','05/03','05/04'][j]} · R$ 133,33</div></div><span class="tag ${j < 3 ? 'ok' : 'mute'}">${j < 3 ? 'paga' : 'a vencer'}</span></div>`).join('')}</div>`,
