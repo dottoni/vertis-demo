@@ -73,6 +73,7 @@ tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;white-space:nowrap}
 tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{background:#f7f8f9}
 .scroll{overflow-x:auto}
+.only-m{display:none}
 .pers{display:flex;align-items:center;gap:10px;min-width:0}
 .pers b{font-weight:700;display:block}.pers small{color:var(--ink3);display:block;font-size:12.5px}
 .av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--side);color:var(--gold);font-size:11.5px;font-weight:800;flex:none}
@@ -111,7 +112,7 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 .col.now i.r{background:var(--gold)}.col.now span{color:var(--ink);font-weight:800}
 .col .tip{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--side);color:#fff;font-size:12px;padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:2;line-height:1.5}
 .col:hover .tip{opacity:1}.col:hover i.p{background:#c3c7cd}
-.col:first-child .tip{left:0;transform:none}.col:last-child .tip{left:auto;right:0;transform:none}
+.col:first-child .tip,.col:nth-child(2) .tip{left:0;transform:none}.col:last-child .tip,.col:nth-last-child(2) .tip{left:auto;right:0;transform:none}
 .legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);font-weight:600}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 
@@ -226,14 +227,14 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 
 @media(max-width:1100px){.c21,.c32,.c3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr!important}.kpis>div:nth-child(odd){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:900px){
-  .app{grid-template-columns:1fr}
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   aside{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:4;overflow-x:auto;gap:6px}
   .brand{padding:0 6px 0 2px;font-size:0;gap:0}.nlabel,.who{display:none}
   nav{flex-direction:row}nav button{padding:8px 11px}nav svg{display:none}
   main{padding:0 16px 40px}.demo{margin:0 -16px;padding:8px 16px}
   .c2{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust>div{border-left:0;border-top:1px solid var(--line)}.trust>div:first-child{border:0}
   h1{font-size:22px}.kpis b{font-size:22px}.kpis>div{padding:16px}
-  .hide-m{display:none}.find,.find input{width:100%}
+  .hide-m{display:none}.only-m{display:inline}#tb .bar{display:none}.find,.find input{width:100%}
   .chart{height:210px}.col i{width:46%}.col:nth-child(even) span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -440,7 +441,7 @@ const PAGES = {
   turmas() {
     $('#view').innerHTML = head('Turmas', 'Contrato da turma, adesão de cada formando e quanto já entrou.', `<label class="find">${ic('search')}<input type="search" placeholder="Buscar escola" aria-label="Buscar escola" oninput="fT.q=this.value;fillTurmas()"></label><button class="btn g" onclick="toast('Nova turma criada (demonstração)')">${ic('plus')}Nova turma</button>`) + `
     <div class="chips" id="chips" style="margin-bottom:16px"></div>
-    <div class="card scroll" style="padding:8px 14px"><table><thead><tr><th>Escola</th><th class="hide-m">Vendedor</th><th>Adesão</th><th class="hide-m">Recebido</th><th class="n">Contratado</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+    <div class="card scroll" style="padding:8px 14px"><table><thead><tr><th>Escola</th><th class="hide-m">Vendedor</th><th>Adesão</th><th class="hide-m">Recebido</th><th class="n hide-m">Contratado</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>`;
     fT = {q: '', n: ''}; fillTurmas();
   },
 
@@ -455,7 +456,7 @@ const PAGES = {
       <div class="card"><div class="hd" style="margin-bottom:8px"><h2>Atraso por tempo</h2></div>${agingHtml()}</div>
     </div>
     <div class="chips mt" id="chips" style="margin-bottom:16px"></div>
-    <div class="card scroll" style="padding:8px 14px"><table><thead><tr><th>Formando</th><th class="hide-m">Escola</th><th>Parcela</th><th class="n">Valor</th><th>Situação</th><th class="hide-m">Última mensagem</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="card scroll" style="padding:8px 14px"><table><thead><tr><th>Formando</th><th class="hide-m">Escola</th><th class="hide-m">Parcela</th><th class="n hide-m">Valor</th><th>Situação</th><th class="hide-m">Última mensagem</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
     <p class="note" id="more"></p>`;
     fillCob('atrasado');
   },
@@ -535,10 +536,10 @@ function fillTurmas() {
   $('#chips').innerHTML = niv.map(n => `<button class="${fT.n === n ? 'on' : ''}" onclick="fT.n='${n}';fillTurmas()">${n || 'Todas'}<b>${turmas.filter(t => !n || t.nivel === n).length}</b></button>`).join('');
   $('#tb').innerHTML = turmas.filter(t => t.escola.toLowerCase().includes(fT.q.toLowerCase()) && (!fT.n || t.nivel === fT.n)).map(t => {
     const a = t.formandos.filter(f => f.status === 'atrasado').length, rec = recebidoTurma(t) / (t.aderidos * t.pacote);
-    return `<tr class="click" onclick="openTurma(${t.id})"><td>${pers(t.escola, t.nivel)}</td><td class="hide-m">${t.vend}</td>
+    return `<tr class="click" onclick="openTurma(${t.id})"><td>${pers(t.escola, t.nivel + `<span class="only-m"> · ${R$(t.aderidos * t.pacote)}</span>`)}</td><td class="hide-m">${t.vend}</td>
       <td><div class="row"><div class="bar"><i style="width:${t.aderidos / t.previstos * 100}%"></i></div><span class="note">${t.aderidos}/${t.previstos}</span></div></td>
       <td class="hide-m"><div class="row"><div class="bar"><i class="g" style="width:${rec * 100}%"></i></div><span class="note">${pct(rec)}</span></div></td>
-      <td class="n"><b>${R$(t.aderidos * t.pacote)}</b></td>
+      <td class="n hide-m"><b>${R$(t.aderidos * t.pacote)}</b></td>
       <td>${a ? `<span class="tag ${a > 5 ? 'bad' : 'warn'}">${a} em atraso</span>` : '<span class="tag ok">tudo em dia</span>'}</td></tr>`;
   }).join('') || '<tr><td colspan="6" class="note" style="padding:24px 10px">Nenhuma escola com esse nome. Confira a grafia ou limpe a busca.</td></tr>';
 }
@@ -565,8 +566,8 @@ function fillCob(filtro) {
   $('#chips').innerHTML = F.map(([k, n, l]) => `<button class="${k === filtro ? 'on' : ''}" onclick="fillCob('${k}')">${n}<b>${N(l.length)}</b></button>`).join('');
   let lista = F.find(f => f[0] === filtro)[2];
   if (filtro === 'atrasado') lista = [...lista].sort((a, b) => b.dias - a.dias);
-  $('#tb').innerHTML = lista.slice(0, 40).map(f => `<tr><td>${pers(f.nome, 'Resp. ' + f.resp, 'lt')}</td><td class="hide-m">${turmas[f.turma].escola}</td>
-    <td>${f.parcela}/${f.parcelas}<div class="note">${f.meio}</div></td><td class="n"><b>${R$c(f.valor)}</b></td>
+  $('#tb').innerHTML = lista.slice(0, 40).map(f => `<tr><td>${pers(f.nome, 'Resp. ' + f.resp + `<span class="only-m"><br>${f.parcela}/${f.parcelas} · ${R$c(f.valor)}</span>`, 'lt')}</td><td class="hide-m">${turmas[f.turma].escola}</td>
+    <td class="hide-m">${f.parcela}/${f.parcelas}<div class="note">${f.meio}</div></td><td class="n hide-m"><b>${R$c(f.valor)}</b></td>
     <td>${tagOf(f.status)}${f.dias ? `<div class="note" style="margin-top:3px">há ${f.dias} dias</div>` : ''}</td><td class="hide-m note">${tick(f.msg)}</td>
     <td class="n">${f.status === 'em dia' ? '' : `<button class="btn s" onclick="toast('Lembrete enviado para ${f.resp} (demonstração)')">Lembrar</button>`}</td></tr>`).join('');
   $('#more').textContent = lista.length > 40 ? `Mostrando 40 de ${N(lista.length)}.` : '';
