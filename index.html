@@ -39,6 +39,7 @@ nav button.on svg{color:var(--gold)}
 nav button em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;background:var(--bad);color:#fff;border-radius:99px;padding:1px 7px}
 .who{margin-top:auto;padding:14px 8px 0;border-top:1px solid #303136;font-size:12.5px;color:#9a9ea6;display:flex;align-items:center;gap:11px}
 .who b{display:block;color:#fff;font-weight:700;font-size:13px;line-height:1.3}
+.mbtn{display:none}
 .logo{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;display:block}
 
 main{padding:0 32px 56px;min-width:0}
@@ -228,9 +229,11 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 @media(max-width:1100px){.c21,.c32,.c3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr!important}.kpis>div:nth-child(odd){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:900px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  aside{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:4;overflow-x:auto;gap:6px}
-  .brand{padding:0 6px 0 2px;font-size:0;gap:0}.nlabel,.who{display:none}
-  nav{flex-direction:row}nav button{padding:8px 11px}nav svg{display:none}
+  aside{position:sticky;top:0;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:9px 12px;z-index:4}
+  .brand{padding:0;font-size:18px}.who{display:none}
+  .mbtn{display:flex;align-items:center;gap:8px;margin-left:auto;padding:8px 12px;border-radius:10px;background:var(--side2);color:#fff;font-weight:700;font-size:13.5px;box-shadow:inset 0 0 0 1px rgba(201,160,74,.35)}
+  .mbtn span{font-weight:500;color:#b4b8bf;margin-right:4px}.mbtn svg{color:var(--gold)}
+  nav{display:none;width:100%;padding:6px 0 4px}aside.open nav{display:flex}nav button{padding:12px}
   main{padding:0 16px 40px}.demo{margin:0 -16px;padding:8px 16px}
   .c2{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust>div{border-left:0;border-top:1px solid var(--line)}.trust>div:first-child{border:0}
   h1{font-size:22px}.kpis b{font-size:22px}.kpis>div{padding:16px}
@@ -244,6 +247,7 @@ tbody tr.click{cursor:pointer;transition:background .12s}tbody tr.click:hover{ba
 <div class="app">
   <aside>
     <div class="brand"><i>V</i>Vertis</div>
+    <button class="mbtn" id="mbtn" aria-expanded="false" onclick="menu()"><span id="mcur"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     <nav id="nav"></nav>
     <div class="who"><img class="logo" src="logo-mello-art.png" alt="Logo da Mello Art"><div><b>Mello Art Produções e Eventos</b>Painel da gestão</div></div>
   </aside>
@@ -358,11 +362,13 @@ const tick = m => `<span class="row" style="gap:5px;display:inline-flex">${m ===
 const delta = (v, good) => `<span class="delta ${good ? 'up' : 'dn'}">${ic(v >= 0 ? 'up' : 'down', 's')}${Math.abs(v)}%</span>`;
 const pers = (nome, sub, lt = '') => `<div class="pers"><span class="av ${lt}">${ini(nome)}</span><div><b>${nome}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
 function toast(t) { const e = $('#toast'); e.innerHTML = ic('check') + '<span>' + t + '</span>'; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); }
-function go(v) { location.hash = v; }
+function go(v) { location.hash = v; menu(false); }
+function menu(on) { const a = $('aside'); on = on === undefined ? !a.classList.contains('open') : on; a.classList.toggle('open', on); $('#mbtn').setAttribute('aria-expanded', on); }
 function head(t, sub, tools = '') { return `<div class="top"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="tools">${tools}</div></div>`; }
 function render() {
   const v = location.hash.slice(1) || 'geral';
   $('#nav').innerHTML = '<div class="nlabel">GESTÃO</div>' + VIEWS.map(([id, n], i) => `${i === 5 ? '<div class="nlabel">ENTREGA</div>' : ''}<button class="${id === v ? 'on' : ''}" onclick="go('${id}')">${ic(id)}${n}${id === 'cobranca' ? `<em>${atrasados.length}</em>` : ''}</button>`).join('');
+  $('#mcur').textContent = (VIEWS.find(x => x[0] === v) || VIEWS[0])[1];
   (PAGES[v] || PAGES.geral)();
   window.scrollTo(0, 0);
 }
