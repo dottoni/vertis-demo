@@ -761,7 +761,7 @@ function cvDraw() {
     <div class="cv" id="cvMsgs">${c.msgs.map(([d, m, h]) => d === 'sys' ? `<span class="day">${m}</span>` : d === 'in' ? `<div class="bubble">${esc(m)}<em>${h}</em></div>` : `<div class="reply">${esc(m)}<em>${h} ${dc}</em></div>`).join('')}</div>
     ${c.jan ? `<div class="qk"><button onclick="cvPix()">Enviar PIX da parcela</button><button onclick="cvFill(0)">Combinar nova data</button><button onclick="cvFill(1)">Confirmar pagamento</button><button onclick="cvFill(2)">Convites do baile</button></div>
     <div class="send"><input id="cvIn" type="text" placeholder="Escreva a resposta" aria-label="Resposta" onkeydown="if(event.key==='Enter')cvSend()"><button class="btn" onclick="cvSend()">Enviar</button></div>
-    <p class="note" style="margin:10px 0 0">Janela de 24 horas aberta: a resposta sai sem custo de mensagem.</p>`
+    <p class="note" style="margin:10px 0 0">Janela de 24 horas aberta: dá para responder com texto livre, sem modelo aprovado.</p>`
     : `<p class="note" style="margin:12px 0 8px">Passou de 24 horas desde a última mensagem dela. Para voltar a falar, só com um modelo aprovado.</p><button class="btn s" onclick="toast('Modelo aprovado enviado (demonstração)')">Enviar modelo aprovado</button>`}`;
   $('#cvMsgs').scrollTop = 1e6;
   $('#cvFicha').innerHTML = `<div class="hd"><div><h2>Ficha</h2><p>O que o atendente precisa saber</p></div></div>
